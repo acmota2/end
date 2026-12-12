@@ -209,15 +209,15 @@ lib.mkMerge [
               ttl = 10;
             };
             "qwen3.6-27b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-27B-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.6-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 43008 --jinja";
+              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-27B-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.6-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 51200 --jinja";
               ttl = 10;
             };
             "qwen3.8-27b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.8-27B-UD-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.8-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 43008 --jinja";
+              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.8-27B-UD-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.8-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 51200 --jinja";
               ttl = 10;
             };
             "qwen3.6-35b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf -ngl -1 --jinja -ctk q4_0 -ctv q4_0 -c 35840";
+              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf -ngl -1 --jinja -ctk q4_0 -ctv q4_0 -c 40960";
               ttl = 10;
             };
           };
