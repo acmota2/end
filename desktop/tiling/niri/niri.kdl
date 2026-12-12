@@ -65,7 +65,6 @@ window-rule {
 
 screenshot-path "~/pictures/screenshot-%Y-%m-$d_%H:%M:%S.png"
 
-spawn-at-startup "blueman-applet"
 spawn-at-startup "elephant"
 spawn-at-startup "foot" "--server"
 spawn-at-startup "noctalia"

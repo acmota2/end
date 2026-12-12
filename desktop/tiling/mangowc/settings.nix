@@ -50,7 +50,6 @@
 
   # Startup
   exec-once = [
-    "blueman-applet"
     "elephant"
     "foot --server"
     "mako"

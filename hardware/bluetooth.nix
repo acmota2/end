@@ -7,7 +7,6 @@ lib.mkIf config.hostSettings.hardware.enableBluetooth {
       ControllerMode = "bredr";
     };
   };
-  services.blueman.enable = true;
   boot.kernelParams = [
     "btusb.enable_autosuspend=0"
   ];

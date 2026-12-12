@@ -34,7 +34,6 @@ in
     monitor = renderedMonitors;
 
     exec-once = [
-      "uwsm app -- blueman-applet"
       "uwsm app -- hyprpaper"
       "uwsm app -- elephant"
       "uwsm app -- foot --server"
