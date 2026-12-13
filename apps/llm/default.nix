@@ -11,6 +11,53 @@ let
   llama-pkg = pkgs.llama-cpp-rocm;
   username = config.hostSettings.users.default.username;
   models-folder = "/var/lib/llama-models";
+  cache-folder = "/var/cache/llama-cpp";
+
+  sharedFileDelivery = {
+    defaultLLMDeliveryPath = {
+      fallback = "text";
+      overrides = {
+        "image/png" = "provider";
+        "image/jpeg" = "provider";
+        "image/jpg" = "provider";
+        "image/webp" = "provider";
+        "image/gif" = "provider";
+      };
+    };
+  };
+
+  modelsPreset = (pkgs.formats.ini { }).generate "llama-models.ini" {
+    "*" = {
+      ngl = -1;
+      flash-attn = "on";
+      jinja = true;
+      cache-type-k = "q8_0";
+      cache-type-v = "q8_0";
+    };
+    "gemma4-26b" = {
+      model = "${models-folder}/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf";
+      mmproj = "${models-folder}/mmproj-BF16-gemma4-26B.gguf";
+      ctx-size = 61800;
+    };
+    "gemma4-31b" = {
+      model = "${models-folder}/gemma-4-31B-it-IQ4_XS.gguf";
+      ctx-size = 32768;
+    };
+    "qwen3.6-27b" = {
+      model = "${models-folder}/Qwen3.6-27B-IQ4_XS.gguf";
+      mmproj = "${models-folder}/mmproj-BF16-qwen3.6-27B.gguf";
+      ctx-size = 51200;
+    };
+    "qwen3.8-27b" = {
+      model = "${models-folder}/Qwen3.8-27B-UD-IQ4_XS.gguf";
+      mmproj = "${models-folder}/mmproj-BF16-qwen3.8-27B.gguf";
+      ctx-size = 51200;
+    };
+    "qwen3.6-35b" = {
+      model = "${models-folder}/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf";
+      ctx-size = 40960;
+    };
+  };
 in
 lib.mkMerge [
   {
@@ -76,7 +123,6 @@ lib.mkMerge [
           };
         };
 
-        # Add SearXNG for local web search
         librechat-searxng = {
           image = "docker.io/searxng/searxng:latest";
           ports = [ "127.0.0.1:8888:8080" ];
@@ -88,6 +134,24 @@ lib.mkMerge [
     };
 
     services = {
+      llama-swap.enable = false;
+
+      llama-cpp = {
+        enable = true;
+        package = llama-pkg;
+        settings = {
+          port = 8083;
+
+          models-dir = models-folder;
+          models-preset = modelsPreset;
+          models-max = 2;
+          flash-attn = "on";
+          jinja = true;
+          cache-type-k = "q4_0";
+          cache-type-v = "q4_0";
+        };
+      };
+
       librechat = {
         credentialsFile = config.sops.secrets."librechat-env".path;
         enable = true;
@@ -98,24 +162,19 @@ lib.mkMerge [
           HOST = "127.0.0.1";
           MONGO_URI = "mongodb://127.0.0.1:27017/LibreChat";
 
-          # RAG settings
           RAG_ENABLED = "true";
           MEILISEARCH_URL = "http://127.0.0.1:7700";
           RAG_API_URL = "http://127.0.0.1:8000";
 
-          # Local embeddings provider for RAG
           RAG_EMBEDDING_PROVIDER = "openai";
           RAG_EMBEDDING_MODEL = "nomic-embed-text";
           OPENAI_EMBEDDING_BASE_URL = "http://127.0.0.1:8083/v1";
           OPENAI_EMBEDDING_API_KEY = "sk-no-key-required";
 
-          # File uploads storage
           UPLOAD_STORAGE_PATH = "/var/lib/librechat/uploads";
 
-          # Web Search (SearXNG) settings
           SEARCH_PROVIDER = "searxng";
           SEARXNG_QUERY_URL = "http://127.0.0.1:8888/search?q=<query>";
-          # Enable the web search toggle directly in the UI
           ENABLE_WEB_SEARCH = "true";
         };
 
@@ -123,42 +182,12 @@ lib.mkMerge [
           version = "1.2.1";
           cache = true;
 
-          fileConfig = {
-            defaultLLMDeliveryPath = {
-              fallback = "text";
-              overrides = {
-                "image/png" = "provider";
-                "image/jpeg" = "provider";
-                "image/jpg" = "provider";
-                "image/webp" = "provider";
-                "image/gif" = "provider";
-              };
-            };
+          fileConfig = sharedFileDelivery // {
             endpoints = {
-              default = {
-                defaultLLMDeliveryPath = {
-                  fallback = "text";
-                  overrides = {
-                    "image/png" = "provider";
-                    "image/jpeg" = "provider";
-                    "image/jpg" = "provider";
-                    "image/webp" = "provider";
-                    "image/gif" = "provider";
-                  };
-                };
+              default = sharedFileDelivery // {
                 textFallbackWithoutTools = true;
               };
-              "llama.cpp" = {
-                defaultLLMDeliveryPath = {
-                  fallback = "text";
-                  overrides = {
-                    "image/png" = "provider";
-                    "image/jpeg" = "provider";
-                    "image/jpg" = "provider";
-                    "image/webp" = "provider";
-                    "image/gif" = "provider";
-                  };
-                };
+              "llama.cpp" = sharedFileDelivery // {
                 textFallbackWithoutTools = true;
               };
             };
@@ -187,48 +216,14 @@ lib.mkMerge [
           ];
         };
       };
-
-      llama-swap = {
-        enable = true;
-        port = 8083;
-        settings = {
-          logging.level = "info";
-          performance.disabled = true;
-
-          models = {
-            "gemma4-26b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-gemma4-26B.gguf -ngl -1 --jinja -ctk q4_0 -ctv q4_0 -c 61800";
-              ttl = 10;
-            };
-            "gemma4-31b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/gemma-4-31B-it-IQ4_XS.gguf -ngl -1 --jinja -ctk q4_0 -ctv q4_0 -c 32768";
-              ttl = 10;
-            };
-            "nomic-embed-text" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/nomic-embed-text-v1.5.f16.gguf --embedding";
-              ttl = 10;
-            };
-            "qwen3.6-27b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-27B-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.6-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 51200 --jinja";
-              ttl = 10;
-            };
-            "qwen3.8-27b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.8-27B-UD-IQ4_XS.gguf --mmproj ${models-folder}/mmproj-BF16-qwen3.8-27B.gguf -ngl -1 -fa 1 -ctk q4_0 -ctv q4_0 -c 51200 --jinja";
-              ttl = 10;
-            };
-            "qwen3.6-35b" = {
-              cmd = "${llama-pkg}/bin/llama-server --port \${PORT} -m ${models-folder}/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf -ngl -1 --jinja -ctk q4_0 -ctv q4_0 -c 40960";
-              ttl = 10;
-            };
-          };
-        };
-      };
     };
 
     systemd = {
-      services.llama-swap = {
+      services.llama-cpp = {
         environment = {
           HSA_OVERRIDE_GFX_VERSION = "11.0.0";
+          XDG_CACHE_HOME = cache-folder;
+          MESA_SHADER_CACHE_DIR = cache-folder;
         };
         serviceConfig = {
           PrivateDevices = false;
@@ -245,15 +240,14 @@ lib.mkMerge [
 
       tmpfiles.rules = [
         "d ${models-folder} 0775 ${username} root - -"
+        "d ${cache-folder} 0770 llama-cpp llama-cpp - -"
         "d /var/lib/librechat 0770 librechat librechat - -"
         "d /var/lib/librechat/uploads 0770 librechat librechat - -"
       ];
     };
 
     boot.initrd.kernelModules = [ "amdgpu" ];
-
     hardware.graphics.enable = true;
-
     users.users.${username}.extraGroups = [
       "video"
       "render"
@@ -265,11 +259,11 @@ lib.mkMerge [
     options.xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
       "$schema" = "https://opencode.ai/config.json";
       theme = "system";
-      model = "llama-swap/qwen3.6-35b";
+      model = "llama-cpp/qwen3.6-35b";
       provider = {
-        llama-swap = {
+        llama-cpp = {
           npm = "@ai-sdk/openai-compatible";
-          name = "llama-swap";
+          name = "llama.cpp";
           options = {
             baseURL = "http://127.0.0.1:8083/v1";
             apiKey = "sk-no-key-required";
