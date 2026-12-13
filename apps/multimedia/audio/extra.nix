@@ -35,6 +35,8 @@ in
     puredata
     reaper
     wineWow64Packages.stable
+    wine
+    wine64
     yabridge
     yabridgectl
   ];
