@@ -14,7 +14,8 @@ _: {
       };
       desktop = {
         enable = true;
-        name = "mangowc";
+        name = "niri";
+        noctalia.enable = true;
       };
     };
     hardware = {
