@@ -29,5 +29,12 @@ _: {
       enableRollingKernel = true;
       resumeDeviceUuid = "4d4efbda-9f85-42a0-adf0-4c60d9f6d6e6";
     };
+    llm = {
+      enable = true;
+      local-llm = {
+        enable = true;
+        librechat.enable = true;
+      };
+    };
   };
 }
