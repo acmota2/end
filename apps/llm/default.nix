@@ -149,6 +149,7 @@ lib.mkMerge [
           jinja = true;
           cache-type-k = "q4_0";
           cache-type-v = "q4_0";
+          sleep-idle-seconds = 60;
         };
       };
 
