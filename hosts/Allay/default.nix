@@ -1,18 +1,20 @@
 _: {
   imports = [
+    ./hardware.nix
     ../../apps/games
     ../../apps/games/minecraft
     ../../apps/llm
-    ../../apps/multimedia
     ../../apps/multimedia/audio
   ];
 
-  config.hostSettings = {
+  config.end = {
+    hostname = "Allay";
+    monitors = {
+      primary = (import ../../desktop/monitors).t480;
+      other = [ (import ../../desktop/monitors).samsung ];
+    };
     display = {
-      adapter = {
-        enable = true;
-        manufacturer = "intel";
-      };
+      adapter.manufacturer = "intel";
       desktop = {
         enable = true;
         name = "niri";
@@ -25,7 +27,9 @@ _: {
       enableRollingKernel = true;
       isLaptop = true;
       resumeDeviceUuid = "aafebdf9-2bb2-4e78-b367-3436034807a4";
+      gpu.integrated = true;
     };
     llm.enable = true;
+    users.default.autologinUser = "acmota2";
   };
 }

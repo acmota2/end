@@ -5,7 +5,7 @@
   meta,
   ...
 }:
-lib.mkIf (config.hostSettings.users.default.shell == "nushell") (
+lib.mkIf (config.end.users.default.shell == "nushell") (
   meta.utils.homeOrNixos {
     inherit config isHomeManager;
     options = {

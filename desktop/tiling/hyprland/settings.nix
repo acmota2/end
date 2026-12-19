@@ -1,4 +1,4 @@
-{ actualMonitors, ... }:
+{ actualMonitors, config, lib, ... }:
 let
   renderMonitor =
     m:
@@ -24,12 +24,6 @@ in
     "$terminal" = "footclient -e tmux";
     "$terminalWindow" = "footclient";
     "$menu" = "walker";
-
-    # Override for HDR
-    render = {
-      direct_scanout = false;
-      cm_auto_hdr = 1;
-    };
 
     monitor = renderedMonitors;
 
@@ -103,6 +97,12 @@ in
     misc = {
       force_default_wallpaper = 0;
       disable_splash_rendering = true;
+    };
+  } // lib.optionalAttrs config.end.display.hdr {
+    # Override for HDR
+    render = {
+      direct_scanout = false;
+      cm_auto_hdr = 1;
     };
   };
 }

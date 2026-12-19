@@ -5,7 +5,7 @@
   ...
 }@inputs:
 let
-  defaultUser = config.hostSettings.users.default;
+  defaultUser = config.end.users.default;
 in
 lib.mkIf defaultUser.enable {
   users = {

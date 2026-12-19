@@ -5,10 +5,10 @@
   ...
 }:
 let
-  desktop = config.hostSettings.display.desktop.name;
+  desktop = config.end.display.desktop.name;
 in
 lib.mkIf (meta.utils.isTiling desktop) {
-  home-manager.users.${config.hostSettings.users.default.username} = _: {
+  home-manager.users.${config.end.users.default.username} = _: {
     programs.foot = {
       enable = true;
       settings = {

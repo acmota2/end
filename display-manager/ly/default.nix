@@ -1,9 +1,9 @@
 { config, lib, ... }:
-lib.mkIf (!config.hostSettings.meta.isWsl) (
+lib.mkIf (!config.end.meta.isWsl) (
   let
-    autoLoginSettings = lib.optionalAttrs config.hostSettings.users.default.autologin {
+    autoLoginSettings = lib.optionalAttrs (config.end.users.default.autologinUser != "") {
       auto_login = true;
-      auto_login_user = config.hostSettings.users.default.username;
+      auto_login_user = config.end.users.default.autologinUser;
     };
   in
   {

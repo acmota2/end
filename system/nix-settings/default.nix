@@ -6,7 +6,7 @@
 }:
 lib.mkIf (!isHomeManager) (
   let
-    username = config.hostSettings.users.default.username;
+    username = config.end.users.default.username;
   in
   {
     nixpkgs.config.allowUnfree = true;

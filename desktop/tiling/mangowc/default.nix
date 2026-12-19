@@ -9,7 +9,7 @@
 {
   imports = [ mango.nixosModules.mango ];
 
-  config = lib.mkIf (config.hostSettings.display.desktop.name == "mangowc") (
+  config = lib.mkIf (config.end.display.desktop.name == "mangowc") (
     let
       renderMonitor =
         m:
@@ -72,7 +72,7 @@
         ];
       };
 
-      home-manager.users.${config.hostSettings.users.default.username} = _: {
+      home-manager.users.${config.end.users.default.username} = _: {
         imports = [ inputs.mango.hmModules.mango ];
 
         home.file.".config/swaylock/config".source = ../swaylock/swaylock.conf;

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  defaultUser = config.hostSettings.users.default;
+  defaultUser = config.end.users.default;
 in
 {
   programs.home-manager.enable = true;

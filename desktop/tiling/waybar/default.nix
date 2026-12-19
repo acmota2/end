@@ -14,7 +14,7 @@ let
     # margin-right = 10;
     # margin-left = 10;
   };
-  isMultiMonitor = config.hostSettings.display.multiMonitor;
+  isMultiMonitor = config.end.monitors.other != [ ];
   # Modules used by both the main and secondary monitors
   sharedModules = {
     "ext/workspaces" = {
@@ -68,7 +68,7 @@ let
     };
   };
   modules-left =
-    if config.hostSettings.display.desktop.name == "hyprland" then
+    if config.end.display.desktop.name == "hyprland" then
       [ "hyprland/workspaces" ]
     else
       [ "ext/workspaces" ];

@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 {
-  users.users.${config.hostSettings.users.default.username} = {
+  users.users.${config.end.users.default.username} = {
     extraGroups = [ "sound" ];
   };
   security.rtkit.enable = true;

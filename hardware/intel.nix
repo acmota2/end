@@ -4,7 +4,7 @@
   pkgs,
   ...
 }:
-lib.mkIf (config.hostSettings.display.adapter.manufacturer == "intel") {
+lib.mkIf (config.end.display.adapter.manufacturer == "intel") {
   hardware = {
     graphics = {
       enable = true;

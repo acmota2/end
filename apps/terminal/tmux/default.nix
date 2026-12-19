@@ -9,7 +9,7 @@
     ];
   };
 
-  home-manager.users.${config.hostSettings.users.default.username} = _: {
+  home-manager.users.${config.end.users.default.username} = _: {
     xdg.configFile."tmux/tmux.conf".source = ./tmux.conf;
   };
 }

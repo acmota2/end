@@ -4,6 +4,6 @@
   pkgs,
   ...
 }:
-lib.mkIf config.hostSettings.hardware.enableRollingKernel {
+lib.mkIf config.end.hardware.enableRollingKernel {
   boot.kernelPackages = pkgs.linuxPackages_latest;
 }

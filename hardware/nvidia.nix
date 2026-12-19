@@ -1,5 +1,5 @@
 { config, lib, ... }:
-lib.mkIf (config.hostSettings.display.adapter.manufacturer == "nvidia") {
+lib.mkIf (config.end.display.adapter.manufacturer == "nvidia") {
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.opengl = {
     enable = true;

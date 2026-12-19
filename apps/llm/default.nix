@@ -14,7 +14,7 @@
     ./options.nix
   ];
 
-  config = lib.mkIf config.hostSettings.llm.enable (lib.mkMerge [
+  config = lib.mkIf config.end.llm.enable (lib.mkMerge [
     {
       environment.systemPackages = with pkgs; [
         aider-chat
@@ -29,7 +29,7 @@
           "$schema" = "https://opencode.ai/config.json";
           theme = "system";
         }
-        // lib.optionalAttrs config.hostSettings.llm.local-llm.enable {
+        // lib.optionalAttrs config.end.llm.local-llm.enable {
           model = "llama-cpp/qwen3.6-35b";
           provider.llama-cpp = {
             npm = "@ai-sdk/openai-compatible";

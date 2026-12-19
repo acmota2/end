@@ -1,4 +1,4 @@
 { hostname, ... }:
 {
-  imports = [ ./hostnames/${hostname}.nix ];
+  imports = [ ./${hostname}/default.nix ];
 }

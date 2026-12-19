@@ -8,7 +8,7 @@
       optionalHome ? { },
       optionalNixos ? { },
     }:
-    lib.mkIf config.hostSettings.enable (
+    lib.mkIf config.end.enable (
       if isHomeManager then
         lib.mkMerge [
           options
@@ -16,7 +16,7 @@
         ]
       else
         {
-          home-manager.users.${config.hostSettings.users.default.username} =
+          home-manager.users.${config.end.users.default.username} =
             _:
             lib.mkMerge [
               options

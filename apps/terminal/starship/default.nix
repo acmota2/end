@@ -4,7 +4,7 @@
   lib,
   ...
 }:
-lib.mkIf config.hostSettings.enable (
+lib.mkIf config.end.enable (
   let
     utils = import ../../../utils { inherit lib; };
   in

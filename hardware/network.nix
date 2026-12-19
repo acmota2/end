@@ -19,5 +19,5 @@
       '';
     };
   };
-  users.users.${config.hostSettings.users.default.username}.extraGroups = [ "networkmanager" ];
+  users.users.${config.end.users.default.username}.extraGroups = [ "networkmanager" ];
 }

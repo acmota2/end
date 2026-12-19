@@ -5,7 +5,7 @@
   hyprland,
   ...
 }@inputs:
-lib.mkIf (config.hostSettings.display.desktop.name == "hyprland") {
+lib.mkIf (config.end.display.desktop.name == "hyprland") {
   environment.systemPackages = [
     pkgs.hypridle
     pkgs.hyprpaper
@@ -36,7 +36,7 @@ lib.mkIf (config.hostSettings.display.desktop.name == "hyprland") {
     ];
   };
 
-  home-manager.users.${config.hostSettings.users.default.username} = _: {
+  home-manager.users.${config.end.users.default.username} = _: {
     imports = [
       hyprland.homeManagerModules.default
       (import ./settings.nix inputs)

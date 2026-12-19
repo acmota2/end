@@ -1,5 +1,5 @@
 { lib, ... }: {
-  options.hostSettings.llm = {
+  options.end.llm = {
     enable = lib.mkEnableOption "Enable LLM tools in the host";
     local-llm = {
       enable = lib.mkEnableOption "Enable Local LLM in the host";

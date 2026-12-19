@@ -12,7 +12,7 @@
     ./tiling
   ];
 
-  config = lib.mkIf config.hostSettings.display.desktop.enable (
+  config = lib.mkIf config.end.display.desktop.enable (
     lib.mkMerge [
       {
         fonts = {

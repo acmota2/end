@@ -1,11 +1,11 @@
 { config, lib, ... }:
 let
-  resumeDeviceUuid = config.hostSettings.hardware.resumeDeviceUuid;
+  resumeDeviceUuid = config.end.hardware.resumeDeviceUuid;
 in
 {
   imports = [ ./kernel-mod ];
 
-  config = lib.mkIf (!config.hostSettings.meta.isWsl) {
+  config = lib.mkIf (!config.end.meta.isWsl) {
     boot = {
       loader = {
         efi.canTouchEfiVariables = true;

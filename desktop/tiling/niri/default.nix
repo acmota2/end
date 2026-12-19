@@ -5,7 +5,7 @@
   pkgs,
   ...
 }:
-lib.mkIf (config.hostSettings.display.desktop.name == "niri") (
+lib.mkIf (config.end.display.desktop.name == "niri") (
   let
     vrr-parse =
       vrr:
@@ -48,7 +48,7 @@ lib.mkIf (config.hostSettings.display.desktop.name == "niri") (
 
     security.pam.services.noctalia-lock = { };
 
-    home-manager.users.${config.hostSettings.users.default.username} = _: {
+    home-manager.users.${config.end.users.default.username} = _: {
       xdg.configFile = {
         "niri/config.kdl".text =
           (builtins.readFile ./niri.kdl)

@@ -11,7 +11,7 @@
     };
   };
 
-  users.users.${config.hostSettings.users.default.username}.extraGroups = [
+  users.users.${config.end.users.default.username}.extraGroups = [
     "docker"
     "podman"
   ];

@@ -4,6 +4,6 @@
   pkgs,
   ...
 }:
-lib.mkIf config.hostSettings.hardware.isLaptop {
+lib.mkIf config.end.hardware.isLaptop {
   environment.systemPackages = with pkgs; [ brightnessctl ];
 }

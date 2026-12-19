@@ -12,5 +12,5 @@
     ripgrep
   ];
 
-  programs.nix-ld.enable = config.hostSettings.system.enableNixLd;
+  programs.nix-ld.enable = config.end.system.enableNixLd;
 }

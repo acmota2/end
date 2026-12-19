@@ -5,8 +5,8 @@
   ...
 }:
 lib.mkIf (
-  config.hostSettings.llm.enable
-  && config.hostSettings.llm.local-llm.enable
+  config.end.llm.enable
+  && config.end.llm.local-llm.enable
 ) (
   let
     cache-folder = "/var/cache/llama-cpp";
@@ -45,7 +45,7 @@ lib.mkIf (
       };
     };
 
-    username = config.hostSettings.users.default.username;
+    username = config.end.users.default.username;
   in
   {
     services = {

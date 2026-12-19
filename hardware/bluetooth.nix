@@ -1,5 +1,5 @@
 { config, lib, ... }:
-lib.mkIf config.hostSettings.hardware.enableBluetooth {
+lib.mkIf config.end.hardware.enableBluetooth {
   hardware.bluetooth = {
     enable = true;
     settings.General = {

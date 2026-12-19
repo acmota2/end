@@ -4,7 +4,7 @@
   pkgs,
   ...
 }:
-lib.mkIf (config.hostSettings.display.desktop.name == "gamescope") (
+lib.mkIf (config.end.display.desktop.name == "gamescope") (
   let
     steam-youtube = pkgs.writeShellScriptBin "steam-youtube" ''
       exec ${pkgs.glib}/bin/gtk-launch youtube-tv
@@ -32,7 +32,7 @@ lib.mkIf (config.hostSettings.display.desktop.name == "gamescope") (
       steam-disney
     ];
 
-    home-manager.users.${config.hostSettings.users.default.username} = {
+    home-manager.users.${config.end.users.default.username} = {
       xdg.desktopEntries = {
         youtube-tv = {
           name = "YouTube (TV)";

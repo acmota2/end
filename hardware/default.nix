@@ -16,8 +16,11 @@
     ./sound.nix
     ./tlp.nix
   ];
-  config = lib.mkIf (!config.hostSettings.meta.isWsl) {
-    hardware.keyboard.qmk.enable = true;
+  config = lib.mkIf (!config.end.meta.isWsl) {
+    hardware = {
+      firmware = [ pkgs.linux-firmware ];
+      keyboard.qmk.enable = true;
+    };
     environment.systemPackages = with pkgs; [
       qmk
       qmk-udev-rules

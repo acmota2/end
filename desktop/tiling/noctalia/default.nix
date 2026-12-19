@@ -5,7 +5,7 @@
   ...
 }:
 let
-  username = config.hostSettings.users.default.username;
+  username = config.end.users.default.username;
   wallpaper = "/home/${username}/pictures/sameiro-cold.jpg";
 
   paletteSpec = {
@@ -28,7 +28,7 @@ let
   };
 in
 {
-  config = lib.mkIf config.hostSettings.display.desktop.noctalia.enable {
+  config = lib.mkIf config.end.display.desktop.noctalia.enable {
     services.upower.enable = true;
 
     home-manager.users.${username} = {
@@ -81,15 +81,16 @@ in
               radius = 0;
               concave_edge_corners = false;
 
-              start = [
-                "cpu-graph"
-                "temp"
-                "disk"
-                "ram"
-                "gpu_temp"
-                "gpu_vram"
-                "battery"
-              ];
+              start =
+                [
+                  "cpu-graph"
+                  "temp"
+                  "disk"
+                  "ram"
+                  "gpu_temp"
+                  "battery"
+                ]
+                ++ (lib.optional (!config.end.hardware.gpu.integrated) "gpu_vram");
               center = [
                 "workspaces"
                 "clock"

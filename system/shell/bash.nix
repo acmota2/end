@@ -5,9 +5,9 @@
   meta,
   ...
 }:
-lib.mkIf (config.hostSettings.users.default.shell == "bash") (
+lib.mkIf (config.end.users.default.shell == "bash") (
   let
-    defaultUser = config.hostSettings.users.default;
+    defaultUser = config.end.users.default;
   in
   meta.utils.homeOrNixos {
     inherit config isHomeManager;

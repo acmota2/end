@@ -4,7 +4,7 @@
   pkgs,
   ...
 }:
-lib.mkIf (config.hostSettings.display.adapter.manufacturer == "amd") {
+lib.mkIf (config.end.display.adapter.manufacturer == "amd") {
   environment.variables.AMD_VULKAN_ICD = "RADV";
   environment.systemPackages = with pkgs; [
     rocmPackages.rocm-smi

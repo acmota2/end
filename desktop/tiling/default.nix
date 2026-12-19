@@ -2,15 +2,15 @@
   config,
   lib,
   meta,
-  monitors,
   pkgs,
   ...
 }@inputs:
 let
-  desktop = config.hostSettings.display.desktop.name;
-  actualMonitors = [ monitors.primary ] ++ (monitors.other or [ ]);
+  desktop = config.end.display.desktop.name;
+  actualMonitors = [ config.end.monitors.primary ] ++ config.end.monitors.other;
   inputsWithMonitors = inputs // {
     inherit actualMonitors;
+    monitors = config.end.monitors;
   };
 in
 {
@@ -37,7 +37,7 @@ in
       pkgs.wl-clipboard
     ];
 
-    home-manager.users.${config.hostSettings.users.default.username} = _: {
+    home-manager.users.${config.end.users.default.username} = _: {
       home = {
         file."pictures/" = {
           source = ../../backgrounds;
@@ -57,9 +57,9 @@ in
         };
       };
 
-      programs.waybar = lib.mkIf (!config.hostSettings.display.desktop.noctalia.enable) {
+      programs.waybar = lib.mkIf (!config.end.display.desktop.noctalia.enable) {
         enable = true;
-        settings = import ./waybar inputs;
+        settings = import ./waybar inputsWithMonitors;
         style = builtins.readFile ./waybar/style.css;
       };
 

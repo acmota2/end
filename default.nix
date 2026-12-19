@@ -5,7 +5,6 @@
     ./desktop
     ./display-manager/ly
     ./hardware
-    ./machines
     ./system/boot
     ./system/lix
     ./system/locale

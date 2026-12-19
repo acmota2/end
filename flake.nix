@@ -50,7 +50,6 @@
         config.allowUnfree = true;
       };
 
-      monitors = import ./desktop/monitors;
       default = [
         ./.
         ./modules/flake-module-configuration.nix
@@ -74,17 +73,12 @@
           modules = default ++ machineModules ++ sops;
           specialArgs = {
             isHomeManager = false;
-            monitors.primary = monitors.samsung;
           };
         };
         Allay = {
           modules = default ++ machineModules ++ sops;
           specialArgs = {
             isHomeManager = false;
-            monitors = {
-              primary = monitors.t480;
-              other = [ monitors.samsung ];
-            };
           };
         };
       };

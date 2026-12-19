@@ -1,5 +1,5 @@
 { config, lib, ... }:
-lib.mkIf config.hostSettings.hardware.isLaptop {
+lib.mkIf config.end.hardware.isLaptop {
   services.tlp = {
     enable = true;
     settings = {

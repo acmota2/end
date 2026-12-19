@@ -6,7 +6,7 @@
 }:
 {
   imports = [ ./shortcuts.nix ];
-  config = lib.mkIf (config.hostSettings.display.desktop.name == "gamescope") (
+  config = lib.mkIf (config.end.display.desktop.name == "gamescope") (
     let
       steamBigPicture = pkgs.writeShellScript "steam-big-picture" ''
         set -euo pipefail
@@ -42,7 +42,7 @@
         };
       };
 
-      users.users.${config.hostSettings.users.default.username}.extraGroups = [
+      users.users.${config.end.users.default.username}.extraGroups = [
         "input"
         "render"
         "video"

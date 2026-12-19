@@ -18,7 +18,7 @@
     }
   ];
 
-  config = lib.mkIf config.hostSettings.meta.isWsl {
+  config = lib.mkIf config.end.meta.isWsl {
     networking.hostName = hostname;
     programs.nix-ld.enable = true;
     home-manager.users.${username} = _: {
