@@ -1,11 +1,12 @@
-_: {
+{ config, ... }:
+{
   services.openssh = {
     enable = true;
     ports = [ 22 ];
     settings = {
       PasswordAuthentication = false;
       AllowUsers = [
-        "acmota2"
+        config.end.users.default.username
       ];
       UseDns = true;
       X11Forwarding = false;
