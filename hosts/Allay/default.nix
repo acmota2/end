@@ -1,10 +1,11 @@
 _: {
   imports = [
-    ./hardware.nix
     ../../apps/games
     ../../apps/games/minecraft
     ../../apps/llm
     ../../apps/multimedia/audio
+    ../../apps/networking/netbird.nix
+    ./hardware.nix
   ];
 
   config.end = {

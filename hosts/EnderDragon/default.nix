@@ -1,6 +1,5 @@
 _: {
   imports = [
-    ./hardware.nix
     ../../apps/games
     ../../apps/games/minecraft
     ../../apps/llm
@@ -8,6 +7,8 @@ _: {
     ../../apps/multimedia/audio
     ../../apps/multimedia/audio/extra.nix
     ../../apps/multimedia/video.nix
+    ../../apps/networking/netbird.nix
+    ./hardware.nix
   ];
 
   config.end = {

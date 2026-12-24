@@ -1,8 +1,8 @@
-{ pkgs, ... }:
+{ unstable, ... }:
 {
   services.netbird = {
     enable = true;
+    package = unstable.netbird;
   };
-
-  environment.systemPackages = [ pkgs.netbird ];
+  environment.systemPackages = [ unstable.netbird ];
 }
